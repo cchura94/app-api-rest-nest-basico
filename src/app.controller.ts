@@ -3,6 +3,9 @@ import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
+
+  productos: any[] = [];
+
   constructor(private readonly appService: AppService) {}
 
   @Get()
@@ -12,12 +15,14 @@ export class AppController {
 
   @Get("/producto")
   funListaProductos(){
-    return "Lista de Productos";
+    return this.productos;
   }
 
   @Post("/producto")
   funGuardarProducto(@Body() datos){
-    console.log(datos)
+    console.log(datos);
+
+    this.productos.push(datos);
     return "Guardando Producto";
   }
 
