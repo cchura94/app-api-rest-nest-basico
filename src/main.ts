@@ -15,6 +15,7 @@ async function bootstrap() {
   
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, documentFactory);
+  // http://127.0.0.1:3000/docs
   // end swagger
 
   await app.listen(process.env.PORT ?? 3000);
